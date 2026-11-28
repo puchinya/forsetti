@@ -1,0 +1,8 @@
+# IDE shell and interaction specification
+Status: initial baseline v0.2.
+- Fixed chrome: native menu/toolbar/status. One DockingControl is the remaining client area. Left: Projects, Issues, Pull Requests, Files, Source Control. Center: Issue detail, AI sessions, editor, Markdown preview, diff, review. Right: Agent Monitor and Task Inspector. Bottom: Terminal, Test Results, CI, Agent Logs.
+- Each tool has stable singleton ID per shell; documents keyed by project/worktree + document kind + resource/session ID. Reopening existing document activates it; no duplicate instance. Dynamic document registration supports multiple projects/Issues. No implicit stop on tab close; explicit stop/cancel commands only. Reopen from Issue/session list.
+- All panels support docking/splitting/floating/auto-hide where capabilities allow. Default layout reset preserves project/session data; snapshot V2 persistence and safe fallback. Unsaved editor close prompts save/discard/cancel.
+- Issue detail includes labels/comments/PR linkage, start/resume, base/worktree, status. Agent conversation shows streaming, tool events, approval prompts and errors. Approval UI identifies exact request and target; no default allow. Inspector distinguishes running, waiting, interrupted, disconnected and failed.
+- Accessibility: keyboard navigation, focus, shortcuts, readable status not color-only, platform DPI and theme. Large lists/logs/diffs virtualized; no per-token full layout rebuild.
+- Native acceptance: both AppKit and WinUI3, tab selection and repeated open/close, floating/re-dock, auto-hide, splitters, reset/restore, unsaved close, ongoing agent while UI moves/closes, DPI and keyboard. Document unsupported features separately.
